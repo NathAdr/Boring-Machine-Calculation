@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rumus Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .container{
+            width: 90%;
+            border: none;
+            margin: 10px;
+        }
+        label{
+            font-weight: bold;
+            font-size: 20px;
+        }
+        select{
+            font-size: 20px;
+        }
+        option{
+            font-weight: bold;
+            font-size: 15px;
+        }
+        p{
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+ 
+    <div class="container">
+        <label for="dropdownSelect" class="form-label">Pilihan:</label>
+        <select class="form-select" id="dropdownSelect" onchange="tampilkan()">
+            <option value="1">Roughing</option>
+            <option value="2">Luar</option>
+            <option value="3">Dalam</option>
+        </select>
+    </div>
+    
+  
+    <div class="container">
+        <div id="opsi1" style="display: none;">
+            <h3>Roughing</h3>
+            <p>Isi informasi di bawah ini:</p>
+
+            <form onsubmit="hitungRoughing(event)">
+                <div class="mb-3">
+                    <label class="form-label">Diameter Luar Mentahan:</label>
+                    <input type="number" class="form-control" id="diameterMentahan" step="any" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Diameter Luar Jadi:</label>
+                    <input type="number" class="form-control" id="diameterJadi" step="any" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Panjang Mentahan:</label>
+                    <input type="number" class="form-control" id="panjangMentahan" step="any" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Panjang Jadi:</label>
+                    <input type="number" class="form-control" id="panjangJadi" step="any" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Diameter Luar Kepala:</label>
+                    <input type="number" class="form-control" id="head" step="any" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Hitung</button>
+            </form>
+
+ 
+            <div id="printRoughing" class="print mt-3 p-3 border rounded"></div>
+        </div>
+
+        <div id="opsi2" style="display: none;">
+            <h3>Luar</h3>
+            <p>Isi informasi di bawah ini:</p>
+
+
+            <form onsubmit="hitungLuar(event)">
+                <div class="mb-3">
+                    <label class="form-label">Diameter Luar Roughing:</label>
+                    <input type="number" class="form-control" id="diameterRoughingLuar" step="any" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Diameter Luar Jadi:</label>
+                    <input type="number" class="form-control" id="diameterJadiLuar" step="any" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Diameter Dalam Jadi:</label>
+                    <input type="number" class="form-control" id="diameterDalamJadiLuar" step="any" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Diameter Luar Kepala:</label>
+                    <input type="number" class="form-control" id="headLuar" step="any" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Badan:</label>
+                    <input type="number" class="form-control" id="badan" step="any" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Ekor:</label>
+                    <input type="number" class="form-control" id="ekor" step="any" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Diameter Ekor:</label>
+                    <input type="number" class="form-control" id="DiameterEkor" step="any" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Hitung</button>
+            </form>
+
+     
+            <div id="printLuar" class="print mt-3 p-3 border rounded"></div>
+        </div>
+
+        <div id="opsi3" style="display: none;">
+            <h3>Dalam</h3>
+            <p>Isi informasi di bawah ini:</p>
+          
+
+            <form onsubmit="hitungDalam(event)">
+                <div class="mb-3">
+                    <label class="form-label">Diameter Luar Roughing:</label>
+                    <input type="number" class="form-control" id="diameterluarroughing" step="any" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Diameter Luar (Luar):</label>
+                    <input type="number" class="form-control" id="diameterluarluar" step="any" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Diameter Dalam Mentahan:</label>
+                    <input type="number" class="form-control" id="diameterdalammentah" step="any" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Diameter Dalam Jadi:</label>
+                    <input type="number" class="form-control" id="diameterdalamjadi" step="any" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Panjang Jadi:</label>
+                    <input type="number" class="form-control" id="panjangjadi" step="any" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Panjang Mentahan:</label>
+                    <input type="number" class="form-control" id="panjangmentahan" step="any" required>
+                </div>
+                 <div class="mb-3">
+                    <label class="form-label">Diameter Terbesar Barang Jadi:</label>
+                    <input type="number" class="form-control" id="diameterterbesarjadi" step="any" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Hitung</button>
+            </form>
+
+
+            <div id="printDalam" class="print mt-3 p-3 border rounded"></div>
+        </div>
+    </div>
+
+ 
+    <script>
+        function tampilkan() {
+            let value = document.getElementById("dropdownSelect").value;
+
+  
+            document.getElementById("opsi1").style.display = "none";
+            document.getElementById("opsi2").style.display = "none";
+            document.getElementById("opsi3").style.display = "none";
+
+
+            if (value == "1") document.getElementById("opsi1").style.display = "block";
+            if (value == "2") document.getElementById("opsi2").style.display = "block";
+            if (value == "3") document.getElementById("opsi3").style.display = "block";
+        }
+
+        window.onload = tampilkan;
+
+        // FUNGSI HITUNG ROUGHING :
+        function hitungRoughing(e) {
+            e.preventDefault();  
+
+            let diameterMentahan = parseFloat(document.getElementById("diameterMentahan").value);
+            let diameterJadi = parseFloat(document.getElementById("diameterJadi").value);
+            let panjangMentahan = parseFloat(document.getElementById("panjangMentahan").value);
+            let panjangJadi = parseFloat(document.getElementById("panjangJadi").value);
+            let head = parseFloat(document.getElementById("head").value);
+
+            if (!diameterMentahan || !diameterJadi || !panjangMentahan || !panjangJadi || !head) {
+                alert("Error: Semua data harus diisi lengkap!");
+                return; 
+            }
+
+            let diameter1 = diameterMentahan + 91;
+            let diameter2 = diameterMentahan + 11;
+            let X = diameterJadi + 0.5;
+            let diameter3 = X + 0.2;
+            let Z = panjangJadi - 8;
+            let kepala = head + 1.2;
+            let l1 = panjangMentahan + 48;
+
+            document.getElementById("printRoughing").innerHTML = `
+                <p>N1;</p>
+                <p>G54;</p>
+                <p>G0 T0707;</p>
+                <p>G0 Z3.;</p>
+                <p>X${diameter1}.;</p>
+                <p>M1;</p>
+                <p>M25;</p>
+                <p>G97 S250 M4;</p>
+                <p>G97 S450 M04;</p>
+                <p>G0 X${diameter2}.;</p>
+                <p>G1 X${X}.Z1.5 F.2;</p>
+                <p>X${diameter3} Z-3. F.2;</p>
+                <p>X${diameter3} Z-${Z}.F0.35;</p>
+                <p>X${kepala} F5.;</p>
+                <p>X${kepala} Z-${panjangMentahan}.F0.3;</p>
+                <p>G0 X${l1}.;</p>
+                <p>G97 S250 M4;</p>
+                <p>G97 S100 M4;</p>
+                <p>M5;</p>
+                <p>G0 Z3.;</p>
+                <p>M26;</p>
+                <p>M89;</p>
+                <p>M99;</p>
+                <p>%</p>
+                </br>
+                <b><p>ROUGHING:</p>
+                <p>Diameter Luar: ${X}</p>
+                <p>Panjang: ${panjangMentahan}</p>
+                <p>Diameter Luar Kepala: ${kepala}</p></b>
+            `;
+        }
+        function hitungLuar(e) {
+            e.preventDefault();  
+            let diameterRoughing = parseFloat(document.getElementById("diameterRoughingLuar").value);
+            let diameterJadi = parseFloat(document.getElementById("diameterJadiLuar").value);
+            let diameterDalamJadi = parseFloat(document.getElementById("diameterDalamJadiLuar").value);
+            let head = parseFloat(document.getElementById("headLuar").value);
+            let body = parseFloat(document.getElementById("badan").value);
+            let tail = parseFloat(document.getElementById("ekor").value);
+            let diameterTail = parseFloat(document.getElementById("DiameterEkor").value);
+
+            if (!diameterMentahan || !diameterJadi  || !panjangJadi || !diameterRoughing || !diameterDalamJadi|| !head) {
+                alert("Error: Semua data harus diisi lengkap!");
+                return; 
+            }
+
+            let diameterRoughing1 = diameterRoughing + 5;
+            let diameter1 = diameterDalamJadi - 2.2;
+            let diameter2 = diameterDalamJadi - 1.5;
+            let diameter3 = diameterJadi - 0.5;
+            let Z = tail;
+            let X = diameterJadi + 0.5;
+            let Z2 = body;
+            let X2 = head + 94.5;
+            let X3 = 55.5;
+            let L = diameterTail;
+
+            document.getElementById("printLuar").innerHTML = `
+                <p>N1;</p>
+                <p>G54;</p>
+                <p>G0 T0101;</p>
+                <p>G0 X${diameterRoughing1}.;</p>
+                <p>Z4.</p>
+                <p>M1;</p>
+                <p>G97 S2000 M03;</p>
+                <p>G0 X${diameter1}. W1.;</p>
+                <p>G1 Z0.2 F0.15;</p>
+                <p>X${diameter3}. F0. 5;</p>
+                <p>X${diameterJadi} Z-1.2 F0.15;</p>
+                <p>X${diameterJadi} Z-${Z+0.5}.F0.35;</p>
+                <p>X${X}. Z-${Z+1}. F0.25;</p>
+                <p>X${X}. Z-${Z2} F0.5;</p>
+                <p>G0 X${X2}. Z50;</p>
+                <p>;</p>
+                </br>
+
+                <p>N2;</p>
+                <p>G54;</p>
+                <p>G0 T0202;</p>
+                <p>G97 S2000 M03;</p>
+                <p>G0 X${diameterJadi-0.15};</p>
+                <p>Z2.;</p>
+                <p>G1Z0.5 F0.5;</p>
+                <p>X${diameterJadi-0.15} Z-${Z+1}. F0.35;</p>
+                <p>X${diameterJadi} Z-${Z+2} F0.1;</p>
+                <p>X${diameterJadi} Z-${Z2} F0.17;</p>
+                <p>G0 X${X2}. Z50;</p>
+                <p>;</p>
+                </br>
+
+                <p>N3;</p>
+                <p>G54;</p>
+                <p>G0 T0303;</p>
+                <p>G97 S1500 M03;</p>
+                <p>G0 X${diameterRoughing1}.;</p>
+                <p>Z-${Z2+1};</p>
+                <p>G1 X${head+0.2} F0.5;</p>
+                <p>G02 X${diameterJadi} Z-${Z2+0.15}. R1.5 F0.05;</p>
+                <p>G1 X${diameterJadi-0.25} F0.1;</p>
+                <p>Z-${Z2-0.85}. F0.1;</p>
+                <p>G0 U2.;</p>
+                <p>Z-1.5;</p>
+                <p>G1 X${diameterJadi+0.15} F0.5;</p>
+                <p>X${L}. Z-0.5 F0.05;</p>
+                <p>G02 X${L-1}. Z0 R1. F0.05;</p>
+                <p>G1 X${diameterDalamJadi-2.2}. F0.15;</p>
+                <p>G0 X${X2}. Z200;</p>
+                <p>;</p>
+                </br>
+                
+                <p>N4;</p>
+                <p>G54;</p>
+                <p>G0 T0404;</p>
+                <p>G97 S1500 M03;</p>
+                <p>G0 X${L-1}.;</p>
+                <p>Z3.;</p>
+                <p>G1 Z0.5 F0.5;</p>
+                <p>Z0.2 F0.15;</p>
+                <p>G02 X${diameterDalamJadi-0.7} Z-2 R2.5 F0.1;</p>
+                <p>G0 U-1.;</p>
+                <p>Z100.;</p>
+                <p>;</p>
+                </br>
+
+                <p>M05;</p>
+                <p>M99;</p>
+                
+                <b><p>Luar:</p>
+                <p>Diameter Luar(luar): ${diameterRoughing1}</p>
+            `;
+        }
+        function hitungDalam(e) {
+            e.preventDefault(); 
+            
+            let diameterluarroughing = parseFloat(document.getElementById("diameterluarroughing").value);
+            let diameterluarluar = parseFloat(document.getElementById("diameterluarluar").value);
+            let diameterdalamjadi = parseFloat(document.getElementById("diameterdalamjadi").value);
+            let diameterdalammentah = parseFloat(document.getElementById("diameterdalammentah").value);
+            let panjangjadi = parseFloat(document.getElementById("panjangjadi").value);
+            let panjangmentahan = parseFloat(document.getElementById("panjangmentahan").value);
+            let diameterterbesarjadi = parseFloat(document.getElementById("diameterterbesarjadi").value);
+
+            if (!diameterluarroughing || !diameterluarluar  || !panjangjadi || !diameterdalamjadi || !diameterdalammentah|| !panjangmentahan || !diameterterbesarjadi) {
+                alert("Error: Semua data harus diisi lengkap!");
+                return; 
+            }
+
+            let diameterRou = diameterluarroughing + 4;
+            let diameterdalmen = diameterdalammentah - 3.5;
+            let diameterll = diameterluarluar + 3;
+            let diameterbesar = diameterterbesarjadi + 94.5;
+            let diameterRou1 = diameterluarroughing - 103.8;
+            let diameterRou2 = diameterluarroughing - 104.1;
+            let panjangjadi1 = - panjangjadi - 3;
+            let panjangmentah1 = - panjangmentahan - 2;
+            let diameterRou3 = diameterluarroughing - 107.5;
+            let diameterdalamjd = - diameterdalamjadi + 0.2; 
+            let diameterdalamjd1 = - diameterdalamjadi - 0.45;
+            let panjangmentah2 = - panjangmentahan - 6;
+            let diameterRou4 = diameterluarroughing - 1.5;
+            let diameterRou5 = diameterluarroughing + 0.5;
+
+         document.getElementById("printDalam").innerHTML = `
+            <p><b>FINISH MULUT LUBANG</b></p>
+            <p>N1;</p>
+            <p>G59;</p>
+            <p>G0 T1010;</p>
+            <p>G0 X${diameterll}.;</p>
+            <p>Z1.;</p>
+            <p>M1;</p>
+            <p>G97 S1000 M3;</p>
+            <p>G0 X${diameterRou}.;</p>
+            <p>G1 X${diameterdalmen}. F0.085;</p>
+            <p>G0 X${diameterRou}. W0.5;</p>
+            <p>Z0.2;</p>
+            <p>G1 X${diameterdalmen}. F.125;</p>
+            <p>G0 X${diameterRou}. W0.5;</p>
+            <p>Z0.;</p>
+            <p>G1 X${diameterdalmen}. F.15;</p>
+            <p>G0 X${diameterbesar}. Z180.;</p>
+            <p>;</p>
+            </br>
+
+            <p><b>KASARAN BAGIAN DALAM</b></p>
+            <p>N2;</p>
+            <p>G59;</p>
+            <p>G0 T0303;</p>
+            <p>G04 U1.;</p>
+            <p>G97 S1000 M3;</p>
+            <p>G0 X${diameterRou1};</p>
+            <p>Z2.;</p>
+            <p>G1 Z-3. F.175;</p>
+            <p>X${(diameterRou2).toFixed(1)} Z${panjangjadi1}. F.35;</p>
+            <p>Z${panjangmentah1}. F.175;</p> 
+            <p>U0.75 F.5;</p>
+            <p>G0 Z50;</p>
+            <p>;</p>
+            </br>
+
+            <p><b>FINISH DALAM</b></p>
+            <p>N3;</p>
+            <p>G59;</p>
+            <p>G0 T0707;</p>
+            <p>G04 U1.;</p>
+            <p>G97 S750 M3;</p>
+            <p>G0 X${diameterRou3};</p>
+            <p>Z2.;</p>
+            <p>G1 Z1. F0.5;</p>
+            <p>Z0. F.15;</p>
+            <p>G03 X${diameterdalamjd}. Z-1.75 R2.8 F.15;</p>
+            <p>G0 Z0.5;</p>
+            <p>X${-diameterdalamjadi};</p>
+            <p>G1 X${(diameterdalamjd1).toFixed(2)} Z${panjangmentah2}. F.45;</p>
+            <p>G0 U0.75;</p>
+            <p>Z50.;</p>
+            <p>;</p>
+            </br>
+
+            <p><b>FINISH BAGIAN MUKA + CHAMFER</b></p>
+            <p>N4;</p>
+            <p>G59;</p>
+            <p>G0 T0101;</p>
+            <p>G97 S1250 M3;</p>
+            <p>G0 X${diameterRou4};</p>
+            <p>Z2.;</p>
+            <p>G1 Z0.5 F.5;</p>
+            <p>Z0.15 F.25;</p>
+            <p>G03 X${diameterRou5} Z-1.5 R2. F0.085;</p>
+            <p>G1 X${diameterRou5} Z-12. F.175;</p>
+            <p>G0 X${diameterbesar}. Z50.;</p>
+            <p>;</p>
+
+            
+         `;
+        }
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
